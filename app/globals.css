@@ -1,0 +1,328 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --stone: #c8b99a;
+    --stone-light: #f5f2ed;
+    --stone-dark: #c9c3b8;
+    --stone-bg: rgba(184, 149, 107, 0.15);
+    --stone-hover-bg: rgba(184, 149, 107, 0.342);
+    --patina: #b8956b;
+    --patina-light: #d4b896;
+    --adriatic: #1a3a4a;
+    --adriatic-deep: #0d1f28;
+    --ink: #2c251e;
+    --ink-soft: #3d3b38;
+    --dark-bronze: #604c30;
+    --parchment: #f0e8d8;
+    --dark: #1a1612;
+    --gold: #b8933a;
+    --gold-light: #d4aa55;
+    --cream: #faf6ef;
+    --muted: #8a7d6b;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: 'Montserrat', sans-serif;
+    background: var(--ink);
+    color: var(--parchment);
+    overflow-x: hidden;
+  }
+
+  .font-display {
+    font-family: 'Cormorant Garamond', serif;
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--stone);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--patina);
+    border-radius: 3px;
+  }
+}
+
+@layer components {
+  /* Grain overlay */
+  .grain {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.025;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  }
+
+  /* Scroll reveal */
+  .reveal {
+    opacity: 0;
+    transform: translateY(60px);
+    transition: opacity 1.4s cubic-bezier(0.16, 1, 0.3, 1),
+      transform 1.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .reveal-delay-1 { transition-delay: 0.15s; }
+  .reveal-delay-2 { transition-delay: 0.3s; }
+  .reveal-delay-3 { transition-delay: 0.45s; }
+  .reveal-delay-4 { transition-delay: 0.6s; }
+
+  /* Line reveal */
+  .line-reveal {
+    width: 0;
+    transition: width 1.8s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .line-reveal.visible {
+    width: 6rem;
+  }
+
+  /* Editorial button */
+  .btn-editorial {
+    position: relative;
+    padding: 16px 40px;
+    font-family: 'Outfit', sans-serif;
+    font-weight: 300;
+    font-size: 0.6rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--stone-light);
+    background: var(--gold);
+    border: 1px solid rgba(184, 149, 107, 0.5);
+    cursor: pointer;
+    overflow: hidden;
+    transition: all 0.5s ease;
+    display: inline-block;
+    text-decoration: none;
+    width: 100%;
+    max-width: 280px;
+    text-align: center;
+  }
+  .btn-editorial::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--patina);
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    z-index: -1;
+  }
+  .btn-editorial:hover::before {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+  .btn-editorial:hover {
+    border-color: var(--patina);
+  }
+  .btn-editorial:focus-visible {
+    outline: 2px solid var(--patina);
+    outline-offset: 4px;
+  }
+
+  /* Property cards */
+  .property-card {
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+  }
+  .property-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to top,
+      rgba(13, 31, 40, 0.8) 0%,
+      rgba(13, 31, 40, 0.2) 40%,
+      transparent 70%
+    );
+    z-index: 1;
+    transition: opacity 0.6s ease;
+  }
+  .property-card:hover::before {
+    opacity: 0.7;
+  }
+  .property-card:hover .property-title {
+    transform: translateY(-8px);
+  }
+  .property-card:hover .property-line {
+    width: 80px;
+  }
+
+  /* Zoom on hover */
+  .zoom-img,
+  .zoom-bg,
+  .property-image {
+    transition: transform 1s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+  .group:hover .zoom-img,
+  .group:hover .zoom-bg,
+  .group:hover .property-image {
+    transform: scale(1.1);
+  }
+  .property-title {
+    transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+  .property-line {
+    width: 40px;
+    height: 1px;
+    background: var(--patina);
+    transition: width 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+
+  /* Century badge */
+  .century-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 16px;
+    background: rgba(184, 149, 107, 0.1);
+    border: 1px solid rgba(184, 149, 107, 0.3);
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--patina);
+  }
+
+  /* Chapter number */
+  .chapter-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 120px;
+    font-weight: 300;
+    line-height: 1;
+    color: transparent;
+    -webkit-text-stroke: 1px var(--patina);
+    opacity: 0.3;
+  }
+
+  /* Private section */
+  .private-section {
+    background: var(--adriatic-deep);
+    position: relative;
+    overflow: hidden;
+  }
+  .private-section::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(
+      ellipse at center,
+      rgba(184, 149, 107, 0.08) 0%,
+      transparent 50%
+    );
+    animation: rotateGlow 30s linear infinite;
+  }
+
+  /* Airbnb banner */
+  .airbnb-banner {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.9rem;
+    border: 1px solid rgba(255, 90, 96, 0.35);
+    color: var(--stone);
+    padding: 0.7rem 1.2rem;
+    font-size: 0.65rem;
+    letter-spacing: 0.08em;
+    text-decoration: none;
+    margin-top: 1.5rem;
+    transition: border-color 0.3s ease, color 0.3s ease, background 0.3s ease;
+    flex-wrap: wrap;
+  }
+  @media (min-width: 768px) {
+    .airbnb-banner {
+      padding: 0.8rem 1.6rem;
+      font-size: 0.68rem;
+      margin-top: 1.8rem;
+    }
+  }
+  .airbnb-banner:hover {
+    border-color: rgba(255, 90, 96, 0.7);
+    color: var(--parchment);
+    background: rgba(255, 90, 96, 0.06);
+  }
+  .airbnb-dot {
+    width: 8px;
+    height: 8px;
+    background: #ff5a60;
+    border-radius: 50%;
+    flex-shrink: 0;
+    animation: pulse-dot 2s ease-in-out infinite;
+  }
+
+  /* Back to top button */
+  #backToTop {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    width: 44px;
+    height: 44px;
+    background: transparent;
+    border: 1px solid rgba(184, 147, 58, 0.4);
+    color: #b8933a;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 400;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: opacity 0.5s ease, visibility 0.5s ease, transform 0.5s ease,
+      border-color 0.3s ease, background 0.3s ease;
+  }
+  #backToTop.visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+  #backToTop:hover {
+    background: rgba(184, 147, 58, 0.1);
+    border-color: rgba(184, 147, 58, 0.8);
+  }
+}
+
+@layer utilities {
+  @keyframes rotateGlow {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+    }
+    .reveal {
+      opacity: 1;
+      transform: none;
+    }
+    .line-reveal {
+      width: 100%;
+    }
+  }
+
+  section[id],
+  footer[id] {
+    scroll-margin-top: 80px;
+  }
+}
